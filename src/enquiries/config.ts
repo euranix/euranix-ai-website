@@ -1,7 +1,7 @@
 // All values here are PUBLIC build configuration, never server credentials.
 const raw = import.meta.env.VITE_ENQUIRY_API_URL || "";
 export const enquiryConfig = {
-  endpoint: /^https:\/\/[^/?#]+\/api\/v1\/enquiries$/.test(raw) ? raw : "",
+  endpoint: raw === "/api/v1/enquiries" || /^https:\/\/[^/?#]+\/api\/v1\/enquiries$/.test(raw) ? raw : "",
   siteKey: import.meta.env.VITE_TURNSTILE_SITE_KEY || "",
   privacyVersion: import.meta.env.VITE_ENQUIRY_PRIVACY_VERSION || "",
 };
