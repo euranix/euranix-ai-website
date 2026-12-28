@@ -18,5 +18,7 @@ RUN NODE_ENV=production npm run build
 FROM nginx:stable-alpine
 COPY --from=builder /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+HEALTHCHECK --interval=5m --timeout=10s --start-period=120s --start-interval=15s --retries=5 \
+    CMD test "$(curl -fsSI --max-time 7 -o /dev/null -w '%{http_code}' http://127.0.0.1:80/)" = 200
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
